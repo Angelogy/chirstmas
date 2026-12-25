@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Lai Kimmuygech ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#24143a;--pink:#ffb3cf;--red:#d6335c;--mint:#b8f0d8;--lav:#c9b6ff;--gold:#ffd98a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#6b3a7d,var(--bg) 65%) fixed;color:#fff8fb;font:16px/1.7 Mali,cursive;text-align:center;overflow-x:hidden}
+h1,h2,.s{font-family:'Dancing Script',cursive;line-height:1.25;text-shadow:0 0 18px var(--pink)}
+h1{font-size:clamp(2.4rem,10vw,4.5rem);margin:.3em 0}h2{font-size:2.3rem}
+button{font:600 1rem Mali,cursive;border:0;border-radius:30px;padding:12px 22px;margin:6px;cursor:pointer;background:linear-gradient(135deg,var(--red),#f0719b);color:#fff;box-shadow:0 0 18px #ff8fb988}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+nav{position:sticky;top:0;z-index:6;display:none;overflow-x:auto;white-space:nowrap;background:#24143aee;padding:4px}
+nav button{font-size:.85rem;padding:6px 12px;background:#ffffff18;box-shadow:none}nav button.on{background:var(--red)}
+#bar{height:4px;background:linear-gradient(90deg,var(--mint),var(--gold));width:0;transition:.5s}
+section{display:none;max-width:720px;margin:auto;padding:24px 16px 110px}
+section.on{display:block;animation:in .7s}@keyframes in{from{opacity:0;transform:scale(.96)}}
+.big{font-size:5rem;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.lights{letter-spacing:8px;animation:blink 1.4s infinite alternate}@keyframes blink{to{filter:hue-rotate(90deg) brightness(1.6)}}
+.card{background:#fff5f9;color:#4a2250;border-radius:22px;padding:18px;border:2px solid var(--pink);box-shadow:0 0 22px #ffb3cf66;white-space:pre-line}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.note{min-height:130px;border-radius:18px;background:var(--pink);color:#4a2250;box-shadow:none;margin:0;font-weight:400;font-size:.92rem}
+.note:nth-child(3n+2){background:var(--mint)}.note:nth-child(3n){background:var(--lav)}
+.open{animation:pop .5s}@keyframes pop{50%{transform:scale(1.12) rotate(-3deg)}}
+#tree{position:relative;max-width:360px;margin:auto}#tree svg{width:100%;display:block}
+.orn{position:absolute;transform:translate(-50%,-50%);background:none;box-shadow:none;padding:4px;margin:0;font-size:1.7rem;animation:swing 2.4s ease-in-out infinite alternate}
+@keyframes swing{from{rotate:-14deg}to{rotate:14deg}}
+.msg{min-height:3.4em;color:var(--gold);font-size:1.15rem;white-space:pre-line}
+#gift{font-size:8rem;background:none;box-shadow:none;filter:drop-shadow(0 0 20px var(--gold));animation:bob 2s infinite}
+#garden{width:100%;height:65vh;border-radius:24px;background:radial-gradient(#3a2170,#0d0824);box-shadow:0 0 30px var(--lav)}
+.heart{font-size:2.2rem;background:none;margin:2px}
+.nine{font:700 9rem/1 'Dancing Script';color:var(--gold);text-shadow:0 0 35px var(--red)}
+#letter{text-align:left;font:700 1.35rem/1.7 'Dancing Script';min-height:200px}
+#no{position:relative;transition:translate .25s;background:var(--lav);color:#4a2250}
+.glow{font-size:11rem;line-height:1.2;filter:drop-shadow(0 0 40px var(--red));animation:bob 2.5s infinite}
+#music,#top{position:fixed;bottom:12px;z-index:7}#music{left:8px}#top{right:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<canvas id="fx"></canvas>
+<nav id="nav"></nav><div id="bar"></div>
+
+<section id="welcome" class="on">
+<div class="lights">🔴🟡🟢🔵🟣🔴🟡🟢</div>
+<div class="big">🧸💖🦌</div>
+<h1>Merry Christmas, My Princess! ❤️</h1>
+<h2>Lai Kimmuygech</h2>
+<p>A little magical Christmas world, made just for you.</p>
+<button id="start">Open Your Christmas Gift 🎁</button>
+</section>
+
+<section id="treeS"><h2>Your Christmas tree</h2><p>Tap the decorations ✨</p>
+<div id="tree"></div><p class="msg" id="treeMsg"></p></section>
+
+<section id="gifts"><h2>A present for you</h2>
+<button id="gift" aria-label="Open the present">🎁</button>
+<p class="msg" id="giftMsg">Tap the box…</p>
+<button id="secret">🤫 Psst… a secret</button><p class="msg" id="secretMsg"></p></section>
+
+<section id="notes"><h2>Little love notes</h2><p>Tap each one to open it 💌</p><div class="grid" id="noteGrid"></div></section>
+
+<section id="flowers"><h2>Your flower universe</h2><canvas id="garden"></canvas>
+<p>"If I could give you every flower in the world, I still wouldn't have enough flowers to show you how beautiful and precious you are to me. 🌸❤️"</p>
+<button id="bloom">Bloom again 🌷</button></section>
+
+<section id="months"><div class="nine">9</div><h2>Our nine months</h2><div id="hearts"></div><p class="msg" id="monthMsg">Tap a heart</p>
+<div class="card">Nine months might seem like a small amount of time to some people, but these nine months have given me so many beautiful memories, smiles, and reasons to be happy.
+
+Thank you for being part of my life, for caring about me, and for making so many ordinary moments feel special.
+
+I hope this is only the beginning of our beautiful story. Here's to many more months and years together. ❤️</div></section>
+
+<section id="ask"><div class="big">🧸❤️</div><h1>Lai Kimmuygech, DO YOU LOVE ME? 🥺❤️</h1>
+<button id="yes">YES! ❤️</button> <button id="no">NO! 🥺</button>
+<p class="msg" id="askMsg"></p><p id="status" role="status"></p><button id="retry" hidden>Send my answer again 💌</button></section>
+
+<section id="letterS"><h2>A letter for you</h2><button id="env" style="font-size:4rem;background:none">💌</button><div class="card" id="letter" hidden></div></section>
+
+<section id="final"><div class="lights">✨🌸🌷✨🌺🌼✨</div><div class="glow">💗</div><h1>Lai Kimmuygech</h1>
+<div class="card">Merry Christmas, my beautiful girl! 🎄❤️
+
+Thank you for making these nine months so special.
+
+I hope you pass your exams, achieve every dream in your heart, and receive all the happiness you deserve.
+
+I hope you always smile, stay healthy, and never forget how precious you are.
+
+No matter what happens, I hope we continue making beautiful memories together.
+
+You are one of the sweetest parts of my life, and I am so lucky to have you.
+
+I love you, Lai Kimmuygech. More than words can explain.
+
+Merry Christmas, my princess! ❤️</div>
+<button id="hug">One More Hug? 🧸</button><p class="msg big" id="hugMsg"></p></section>
+
+<button id="music">🎵 Music: off</button><button id="top" aria-label="Back to top">⬆️</button>
+
+<script>
+// ===== SETUP: paste your free access key from web3forms.com (it emails YOU) =====
+const WEB3FORMS_KEY = "PASTE_YOUR_KEY_HERE";
+
+const $=id=>document.getElementById(id);
+
+/* sound: everything is generated, so no audio files are needed */
+let ac,musicOn=false,timer,step=0;
+function tone(f,d=.4,v=.08,t=0){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}
+const chime=a=>{if(musicOn)a.forEach((f,i)=>tone(f,.5,.1,i*.09))};
+// Silent Night (public domain) as [frequency, beats]
+const G=392,A=440,E=330,D=587,B=494,C=523;
+const song=[[G,1.5],[A,.5],[G,1],[E,3],[G,1.5],[A,.5],[G,1],[E,3],[D,2],[D,1],[B,3],[C,2],[C,1],[G,3]];
+function play(){const[f,b]=song[step++%song.length];tone(f,b*.7,.06);tone(f/2,b*.8,.03);timer=setTimeout(play,b*480)}
+$('music').onclick=()=>{musicOn=!musicOn;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();clearTimeout(timer);if(musicOn)play();$('music').textContent='🎵 Music: '+(musicOn?'on':'off')};
+
+/* snow, hearts and celebrations */
+const fx=$('fx'),x=fx.getContext('2d');let W,H,P=[];
+function size(){W=fx.width=innerWidth;H=fx.height=innerHeight}size();onresize=size;
+const add=(px,py,e,vx,vy,life,s)=>P.push({px,py,e,vx,vy,life,s});
+function burst(n=70,px=W/2,py=H/2){for(let i=0;i<n;i++){const a=Math.random()*7,v=2+Math.random()*6;add(px,py,['❤️','✨','🎊','💗','⭐'][i%5],Math.cos(a)*v,Math.sin(a)*v,90,18)}}
+(function loop(){x.clearRect(0,0,W,H);if(P.length<60&&Math.random()<.2){const up=Math.random()<.2;add(Math.random()*W,up?H:-10,up?'💗':'❄',Math.random()-.5,up?-1:1,900,10+Math.random()*10)}
+x.fillStyle='#fff';P=P.filter(p=>{p.px+=p.vx;p.py+=p.vy;if(p.life<100){p.vy+=.08}x.globalAlpha=Math.min(1,p.life/40);x.font=p.s+'px serif';x.fillText(p.e,p.px,p.py);return--p.life>0});requestAnimationFrame(loop)})();
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&Math.random()<.08)add(e.clientX,e.clientY,'💕',0,-1,40,14)});
+
+/* navigation and progress */
+const pages=[['welcome','Home 🎄'],['treeS','Tree 🎅'],['gifts','Gifts 🎁'],['notes','Love Notes 💌'],['flowers','Flowers 🌸'],['months','Our 9 Months ❤️'],['ask','Love Question 🥺'],['letterS','My Letter ✉️'],['final','Final Surprise ✨']],seen=new Set(['welcome']);let current='welcome';
+function go(id){current=id;document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));[...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.id===id));seen.add(id);$('bar').style.width=seen.size/pages.length*100+'%';scrollTo({top:0,behavior:'smooth'});if(id==='flowers'){bloomAt=performance.now();chime([523,659,784]);requestAnimationFrame(garden)}if(id==='final')burst(90)}
+pages.forEach(([id,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.id=id;b.onclick=()=>go(id);$('nav').append(b)});
+$('start').onclick=()=>{burst(100);$('nav').style.display='block';setTimeout(()=>go('treeS'),700)};
+$('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+setInterval(()=>{if(current==='final')burst(35,Math.random()*W,Math.random()*H*.5)},1600);
+
+/* tree */
+$('tree').innerHTML='<svg viewBox="0 0 300 380"><path fill="#8a5a44" d="M130 320h40v55h-40z"/><g fill="#2f8f6b" stroke="#b8f0d8" stroke-width="3" stroke-linejoin="round"><path d="M150 150 290 330H10z"/><path d="M150 90 260 240H40z"/><path d="M150 40 230 160H70z"/></g><text x="150" y="52" font-size="48" text-anchor="middle">⭐</text>'+
+[[130,110],[175,135],[110,150],[140,185],[200,215],[90,220],[150,250],[240,305],[60,300],[120,285],[200,280],[165,315]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${['#ffd98a','#ffb3cf','#c9b6ff'][i%3]}" class="lights" style="animation-delay:${i*.2}s"/>`).join('')+'</svg>';
+const orn=[['💖',50,28,'You are my favorite Christmas gift.'],['🍬',40,42,'Every day with you feels special.'],['🎀',62,45,'Sending you a million hugs!'],['❤️',30,57,'I am so lucky to have you.'],['🧸',52,58,'This little bear is holding your hug until I can give it myself.'],['⭐',70,61,'You shine brighter than the star on top.'],['🎁',22,77,'Inside this tiny box: all my love.'],['🍭',45,76,'You are sweeter than any candy cane.'],['💗',65,78,'My heart is happy because of you.'],['🎅',82,81,'Santa asked what I wanted. I already have you.']];
+orn.forEach(([e,l,t,m],i)=>{const b=document.createElement('button');b.className='orn';b.textContent=e;b.style.cssText=`left:${l}%;top:${t}%;animation-delay:${-i*.4}s`;b.onclick=()=>{$('treeMsg').textContent=m;chime([880,1175])};$('tree').append(b)});
+
+/* gifts */
+$('gift').onclick=()=>{$('gift').textContent='💝';burst(90);chime([523,659,784,1047]);$('giftMsg').textContent="Surprise! The real present isn't in any box. It's my promise to keep cheering for you, caring for you, and trying to make you smile. ❤️"};
+$('secret').onclick=()=>{burst(40);chime([988,1319]);$('secretMsg').textContent="Secret coupon 🎟️: one big hug, one treat of your choice, and my full attention while you tell me about your day. Show me this to claim it!"};
+
+/* love notes */
+['You are so cute that even the reindeer got distracted.','You are precious to me, exactly as you are.','You look beautiful, and your heart is beautiful too.','Your smile can rescue my whole day.','I love your personality. There is only one you.','You are someone very special in my life.','Thank you for your love. It feels like a warm blanket.','Thank you for being patient with me, even when I make it hard.','Thank you for understanding me and caring about me.','I notice the little things you do, and they mean a lot.','Good luck on your exams! My brave girl can do this.','Study hard, but please sleep and eat well too.','Believe in yourself. I already believe you can do great things.','One exam never measures how wonderful you are.','I wish you success, happiness and every dream you hold. I will always cheer for you.','Nine months of you! Thank you for every single one.','Even an ordinary moment becomes my favorite when you are in it.','I love spending time with you. It never feels like enough.','I am happy you are part of my life.','Let us make many, many more memories together.'].forEach((m,i)=>{const b=document.createElement('button'),front=['💌','🎀','🧸','🌷','🍓'][i%5]+'\nOpen me';b.className='note';b.style.whiteSpace='pre-line';b.textContent=front;b.onclick=()=>{const o=b.classList.toggle('open');b.textContent=o?m:front;chime([784])};$('noteGrid').append(b)});
+
+/* months */
+['Month 1: the start of my favorite story. 🌱','Month 2: talking to you became the best part of my day.','Month 3: your care made me feel at home.','Month 4: your smile became my favorite thing to see.','Month 5: I am grateful for your patience with me.','Month 6: half a year, and I still get happy seeing your name.','Month 7: even quiet, ordinary days felt special with you.','Month 8: I believe in you and in us more and more.','Month 9: I would choose you again. ❤️'].forEach(m=>{const b=document.createElement('button');b.className='heart';b.textContent='🤍';b.onclick=()=>{b.textContent='💖';$('monthMsg').textContent=m;burst(15);chime([659,880])};$('hearts').append(b)});
+
+/* flower universe: depth-sorted glowing flowers with a drifting camera */
+const gc=$('garden'),g=gc.getContext('2d');let bloomAt=0;
+const F=Array.from({length:innerWidth<600?220:400},()=>({x:Math.random()*2-1,y:Math.random(),z:Math.random(),h:[330,280,215,350,190][Math.random()*5|0]})).sort((a,b)=>a.z-b.z);
+function garden(t){if(current!=='flowers')return;const w=gc.width=gc.clientWidth,h=gc.height=gc.clientHeight;g.globalCompositeOperation='lighter';
+F.forEach((f,i)=>{const k=.3+f.z,px=w/2+(f.x+Math.sin(t/5000)*.2)*w*.55*k,py=h*(.08+f.y*.9)+Math.sin(t/900+i)*6,r=(3+f.z*13)*Math.max(0,Math.min(1,(t-bloomAt)/1800-f.y*.6));if(r<=0)return;g.fillStyle=`hsla(${f.h+Math.sin(t/1200+f.x*3)*30},100%,70%,${.2+f.z*.35})`;for(let p=0;p<6;p++){const a=p*1.047+t/4000+i;g.beginPath();g.ellipse(px+Math.cos(a)*r*.7,py+Math.sin(a)*r*.7,r*.7,r*.32,a,0,7);g.fill()}g.fillStyle='#fff6c2';g.beginPath();g.arc(px,py,r*.22,0,7);g.fill()});
+for(let i=0;i<40;i++){g.fillStyle='#fff9';g.fillRect((i*97+t/40)%w,(i*53+h-t/(30+i)%h)%h,2,2)}requestAnimationFrame(garden)}
+$('bloom').onclick=()=>{bloomAt=performance.now();chime([523,659,784,1047])};
+
+/* the question */
+let dodges=0,skip=false,when;
+function dodge(){dodges++;const s=Math.random()<.5?-1:1;$('no').style.translate=`${s*(20+Math.random()*60)}px ${30+Math.random()*90}px`}
+$('no').onpointerenter=e=>{if(e.pointerType==='mouse'&&dodges<5)dodge()};
+$('no').onpointerdown=e=>{skip=dodges<5;if(skip){e.preventDefault();dodge()}};
+$('no').onclick=()=>{if(skip){skip=false;return}$('askMsg').textContent="WAITTTTT! ARE YOU SURE, PRINCESS? 🥺💔\n\nPlease give me one more chance! I'm sending you a thousand cute puppy eyes! 🐶🥺"};
+async function send(){const s=$('status');$('retry').hidden=true;
+if(WEB3FORMS_KEY.startsWith('PASTE')){s.textContent="Your answer hasn't been sent: notifications aren't set up yet. Please screenshot this for me! 📸 "+when;return}
+s.textContent='Sending your answer…';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'She said YES! ❤️',answer:'YES, I LOVE YOU!',answered_at:when})});const d=await r.json();if(!d.success)throw 0;s.textContent='Your answer was sent to your favorite person 💌'}
+catch(e){s.textContent="Your answer didn't send. Check your internet and try again.";$('retry').hidden=false}}
+$('retry').onclick=send;
+$('yes').onclick=()=>{burst(150);[1,2,3].forEach(i=>setTimeout(()=>burst(60,Math.random()*W,H*.3),i*500));chime([523,659,784,1047,1319]);$('yes').disabled=true;$('no').hidden=true;
+$('askMsg').textContent="HEHEHE! I KNEW ITTT! 🥹❤️\n\nYou just made me the happiest person in the world!\n\nI love you more than words can explain, my princess.\n\nThank you for choosing me and loving me.\n\nSending you a million kisses and the biggest hug ever! 💋❤️";
+setTimeout(()=>$('askMsg').textContent+="\n\nYou said YES, but guess what? I'm going to keep asking you this question for the rest of our lives. Hehehe. I love you! ❤️",2500);
+when=new Date().toLocaleString('en-GB',{dateStyle:'full',timeStyle:'long'});send()};
+
+/* letter */
+const L=`To My Dearest Lai Kimmuygech, ❤️
+
+I wanted to give you something that no shop could wrap, so I made you a little world. Every snowflake and flower here is my way of saying that I love you very much.
+
+I am so happy to have you. You make my days lighter, sometimes with just one message or one smile. Thank you for everything you do: for your care, your patience, and for trying to understand me. Even the small things stay with me.
+
+These nine months are precious to me. Our memories, the laughing, the talking, the simple ordinary moments, are some of my favorite things to think about.
+
+I know your exams are on your mind. Please be gentle with yourself. Do your best, rest when you are tired, and remember that I believe in you completely. You are capable of great things, and your worth is far bigger than any score. I wish you success, and I wish your dreams keep growing and coming true.
+
+I hope we keep growing together, learning each other, forgiving each other, and cheering for each other. I can't promise every day will be perfect, but I want to be there for the next chapter with you.
+
+With all my love,
+
+From your favorite person.
+
+I LOVE YOU, LAI KIMMUYGECH. ❤️`;
+$('env').onclick=()=>{const el=$('letter');$('env').hidden=true;el.hidden=false;const c=[...L];let i=0;const id=setInterval(()=>{el.textContent+=c[i++];if(i>=c.length)clearInterval(id)},28);el.onclick=()=>{clearInterval(id);el.textContent=L}};
+
+$('hug').onclick=()=>{burst(80);chime([659,784,988]);const m=$('hugMsg');m.textContent='🤗🧸💞\nHUUUUG!';m.classList.remove('open');void m.offsetWidth;m.classList.add('open')};
+</script></body></html>
